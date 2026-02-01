@@ -9,12 +9,286 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
+<style>
+  .active{
+background: darkslateblue;
+color:aliceblue;
+
+  }
+</style>
 
 </head>
+
 <body>
+
+<header>
+    <nav class="w-full px-14  mx-auto flex justify-between py-1
+     bg-[#C6BDBD20] border-[#18181B20] border-b-2  ">
+
+  <div class="flex justify-between items-center py-3 ">
+<span class="font-bold ">English</span>
+<img class="w-5 h-5" src="./assets/logo.png">
+<span>জানালা</span>
+</div>
+
+<div class="buttons flex justify-between gap-3 py-5">
+
+<div class="faq">
+    <button  onclick="FaqSection('faqSection')"      class="btn btn-outline btn-primary">
+        <span><img  src="./assets/fa-circle-question.png" ></span>
+        FAQ</button>
+
+
+</div>
+
+<div class="learn">
+<button  onclick="LessonSection('lessonSection')" class="btn btn-outline btn-primary">
+        <span><img  src="./assets/fa-book-open.png" ></span>
+        Learn</button>
+
+</div>
+
+<div class="logout">
+<button class="btn btn-outline btn-primary">
+        <span><img  src="./assets/fa-arrow-right-from-bracket.png" ></span>
+        Logout</button>
+
+</div>
+</div>
+
+    </nav>
+
+</header>
+
+
+    <!--banner-->
+<section id="bannerSection">
+  <div>
+
+    <div class="hero bg-base-200 min-h-screen">
+  <div class="hero-content gap-20 flex-col lg:flex-row-reverse">
+    <img
+      src="./assets/hero-student.png"
+      class="max-w-sm rounded-lg  "
+    />
+    <div class="max-w-md pt-20 space-y-6">
+      <h1 class="text-2xl font-bold"><span class="text-[#00BCFF]">English</span> is easy!!</h1>
+      <p class="text-sm py-6 text-[#18181B]">
+        আজ থেকেই আপনার ভাষা শেখার যাত্রা শুরু করুন। আপনি যদি নতুন 
+        হন অথবা <br> আপনার দক্ষতা বাড়াতে চান, আমাদের
+         Interactive Lessons আপনাকে নিয়ে যাবে অন্য একটি Level এ
+      </p>
+
+     
+         <div class="space-y-4">
+  <input type="text" class="input w-72" placeholder="Enter your name" />
+  <input type="password" class="input w-72" placeholder="Password" /><br>
+  <button class="btn btn-primary w-32">Get Started</button>
+</div>
+
+    </div>
+  </div>
+</div>
+
+</div>
+
+
+
+</section>
+
+
+<!--lessons button-->
+<section  class="hidden" id="lessonSection">
+<div class="py-7">
+  <h2 class="text-3xl text-center font-bold"><span class="text-[#00BCFF]"> Let's </span> Learn Vocabularies</h2>
+</div>
+
+<nav id="level-container" class="flex py-5 justify-center gap-5">
+ <div>
+   <button onclick="loadWords()" id="btn-all" class="btn btn-outline btn-primary"> <img src="./assets/fa-book-open.png"> Lesson-0</button>
+ </div>
+</nav>
+
+
+</section>
+
+
+
+
+<!--display all words-->
+
+<section id="word-container"class="w-11/12  mx-auto grid grid-cols-3 gap-5 ">
+<div class="col-span-full text-center flex flex-col  items-center justify-center py-16 ">
+  
+  <p class="text-sm  py-4 text-gray-400">আপনি এখনো কোন Lesson Select করেন ন</p>
+<h2 class="text-2xl font-bold">একটি Lesson Select করুন।</h2>
+</div>
+
+
+
+</section>
+
+<!--FAQ-->
+
+<section id="faqSection" class="hidden py-16">
+  <div>
+<h2 class="font-bold text-3xl text-center"><span class="text-[#00BCFF]">Frequently</span> Asked Questions</h2>
+  </div>
+
+<div class="py-8 flex flex-col justify-center items-center w-11/12 mx-auto gap-5">
+
+  <div tabindex="0" class="collapse collapse-plus bg-base-100 border-base-300 text-center border ">
+  <div class="collapse-title ">1.the difference between var, let, and const?</div>
+  <div class="collapse-content text-sm"> var, let, const: var is function-scoped, 
+    while let and const are block-scoped,
+     and const cannot be reassigned.
+  </div>
+</div>
+
+
+  <div tabindex="0" class="collapse collapse-plus bg-base-100 border-base-300 text-center border ">
+  <div class="collapse-title ">2.the difference between map(), forEach(), and filter()?</div>
+  <div class="collapse-content text-sm"> map(), forEach(), filter(): map() returns 
+    a new transformed array, filter() returns a new array
+     based on a condition, and forEach() returns nothing.
+  </div>
+</div>
+
+  <div tabindex="0" class="collapse collapse-plus bg-base-100 border-base-300 text-center border">
+  <div class="collapse-title">3.explain arrow functions and how they are different from regular functions?</div>
+  <div class="collapse-content text-sm">Arrow functions are shorter syntax functions that do
+     not have their own this, arguments, or prototype.
+
+  </div>
+</div>
+
+  <div tabindex="0" class="collapse collapse-plus bg-base-100 border-base-300 text-center border">
+  <div class="collapse-title ">4.how JavaScript Promises work?</div>
+  <div class="collapse-content text-sm">Promises handle asynchronous operations 
+    by representing a value that may be fulfilled, rejected, or pending.
+
+  </div>
+</div>
+
+ <div tabindex="0" class="collapse collapse-plus bg-base-100 border-base-300 text-center border">
+  <div class="collapse-title">5.how closures work in JavaScript?</div>
+  <div class="collapse-content text-sm"> A closure is when a function remembers and 
+    accesses variables from its outer 
+     scope even after the outer function has finished.
+  </div>
+</div>
+
+
+
+</div>
+
+
+
+
+</section>
+
+
+
+<!-- Open the modal using ID.showModal() method
+<button class="btn" onclick="wordsDetail.showModal()">open modal</button>
+
+-->
+
+<dialog id="wordsDetail" class="modal modal-bottom sm:modal-middle">
+  <div class="modal-box">
+    <div id="detailContainer">
+<h2 class="font-semibold text-2xl"> Eager (ইগার)</h2>
+<h2 class="font-semibold">Meaning</h2>
+<p class="text-sm">আগ্রহী</p>
+<h2 class="font-semibold">Example</h2>
+<p class="text-gray-400 text-sm">The kids were eager to open their gifts.</p>
+<h2 class="font-semibold text-2xl">সমার্থক শব্দ গুলো</h2>
+<div class="flex flex-row gap-3 bg-orange-100">
+  <p>Enthusiastic</p>
+  <p>excited</p>
+  <p>keen</p>
+</div>
+    </div>
+
+    
+
+    <div class="py-6">
+      <form method="dialog">
+       
+        <button class="btn  btn-xs  btn-primary w-32 text-1xl">Continue Learning</button>
+      </form>
+    </div>
+  </div>
+</dialog>
+
+
+
+<footer class="footer flex justify-between sm:footer-horizontal bg-[#F8F8F8] border-t-2 border-rose-50 mt-10 p-8">
+  <aside>
+   <div class="flex justify-between items-center py-3 ">
+<span class="font-bold ">English</span>
+<img class="w-5 h-5" src="./assets/logo.png">
+<span>জানালা</span>
+</div>
+    <p><span class="font-semibold text-sm">ইংরেজি শিখুন সহজে</span>
+      
+      <br />
+      Providing ED-Tech Applications since 2025
+    </p>
+  </aside>
+
+  <nav>
+    <h6 class="footer-title">Follow us </h6>
+    <div class="grid grid-flow-col gap-4">
+      <a>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          class="fill-current">
+          <path
+            d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"></path>
+        </svg>
+      </a>
+      <a>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          class="fill-current">
+          <path
+            d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"></path>
+        </svg>
+      </a>
+      <a>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          class="fill-current">
+          <path
+            d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"></path>
+        </svg>
+      </a>
+    </div>
+  </nav>
+
+
+</footer>
+
+
+
+
+
+
 
 
 
     <script src="./script/index.js"></script>
 </body>
+
+
 </html>
